@@ -8,4 +8,4 @@ Wymagany jest Node.js 24. Uruchom `node scripts/build.mjs`, aby sprawdzić pliki
 
 ## GitHub Actions
 
-Workflow **Budowanie strony** uruchamia się po wypchnięciu tagu lub ręcznie z zakładki **Actions**. Gotowa strona jest dostępna w artefakcie **geomistrz** tego uruchomienia.
+Workflow **Budowanie strony** uruchamia się po wypchnięciu tagu lub ręcznie z zakładki **Actions**. Po udanym buildzie workflow publikuje stronę na GitHub Pages. Pliki można też pobrać z artefaktu **geomistrz** tego uruchomienia.
