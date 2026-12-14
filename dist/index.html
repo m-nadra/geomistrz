@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="Odkrywaj kraje świata na interaktywnej mapie i sprawdzaj swoją znajomość geografii.">
+  <title>geomistrz — Atlas świata</title>
+  <link rel="icon" href="assets/geomistrz.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/atlas-data.js"></script>
+  <script defer src="assets/regional-data.js"></script>
+  <script defer src="assets/topic-data.js"></script>
+  <script defer src="assets/poland-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7c-2.3-2-5.3-2.6-9-2v13c3.7-.6 6.7 0 9 2 2.3-2 5.3-2.6 9-2V5c-3.7-.6-6.7 0-9 2zm0 0v13"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v8a5 5 0 0 1-10 0zm0 2H4v2a4 4 0 0 0 3 4m10-6h3v2a4 4 0 0 1-3 4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m5 8v-2a4 4 0 0 0-3-3.9"/></symbol>
+    <symbol id="i-area" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 16 8-8m-4 0h4v4M8 12v4h4"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="10" cy="7" rx="6" ry="3"/><path d="M4 7v4c0 1.65 2.7 3 6 3m-6-3v4c0 1.65 2.7 3 6 3"/><ellipse cx="16" cy="14" rx="4" ry="2.5"/><path d="M12 14v4c0 1.38 1.8 2.5 4 2.5s4-1.12 4-2.5v-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7c-2.5 0-4-1-5.5-3l-3.4-4.3a1.5 1.5 0 0 1 2.2-2l1.7 1.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <nav class="header-inner" aria-label="Nawigacja geomistrz">
+      <a class="brand" href="./" aria-label="geomistrz, strona główna"><img class="brand-icon" src="assets/geomistrz.svg" width="39" height="39" alt=""><span>geomistrz</span></a>
+      <div class="mode-switch" aria-label="Tryb atlasu">
+        <button id="learn-mode" class="mode-button" type="button" aria-pressed="true"><svg class="icon"><use href="#i-book"/></svg> <span>Tryb nauki</span></button>
+        <button id="test-mode" class="mode-button" type="button" aria-pressed="false"><svg class="icon"><use href="#i-target"/></svg> <span>Test wiedzy</span></button>
+      </div>
+      <button class="button button-outline results-button" id="results-button" type="button" aria-label="Moje wyniki" title="Moje wyniki"><svg class="icon"><use href="#i-trophy"/></svg> <span>Moje wyniki</span></button>
+    </nav>
+  </header>
+
+  <main class="atlas" aria-labelledby="page-title">
+    <h1 class="sr-only" id="page-title">Atlas świata</h1>
+    <div class="map-toolbar">
+      <div class="region-control">
+        <label class="sr-only" for="region-view">Mapa do nauki lub testu</label>
+        <svg class="icon region-globe" aria-hidden="true"><use href="#i-globe"/></svg>
+        <select id="region-view">
+          <optgroup label="Kraje">
+            <option value="world">Kraje · cały świat</option>
+            <option value="eu">Kraje · Europa</option>
+            <option value="as">Kraje · Azja</option>
+            <option value="af">Kraje · Afryka</option>
+            <option value="na">Kraje · Ameryka Północna</option>
+            <option value="sa">Kraje · Ameryka Południowa</option>
+            <option value="oc">Kraje · Australia i Oceania</option>
+          </optgroup>
+          <optgroup label="Kontynenty">
+            <option value="continents">Kontynenty świata</option>
+          </optgroup>
+          <optgroup label="Stolice">
+            <option value="cap-world">Stolice · cały świat</option>
+            <option value="cap-eu">Stolice · Europa</option>
+            <option value="cap-as">Stolice · Azja</option>
+            <option value="cap-af">Stolice · Afryka</option>
+            <option value="cap-na">Stolice · Ameryka Północna</option>
+            <option value="cap-sa">Stolice · Ameryka Południowa</option>
+            <option value="cap-oc">Stolice · Australia i Oceania</option>
+          </optgroup>
+          <optgroup label="Polska" id="poland-map-options">
+            <option value="poland">Polska · województwa</option>
+          </optgroup>
+          <optgroup label="Oceany i morza">
+            <option value="oceans">Oceany świata</option>
+            <option value="sea-world">Morza · cały świat</option>
+            <option value="sea-eu">Morza · Europa</option>
+            <option value="sea-as">Morza · Azja</option>
+            <option value="sea-af">Morza · Afryka</option>
+            <option value="sea-na">Morza · Ameryka Północna</option>
+            <option value="sea-sa">Morza · Ameryka Południowa</option>
+            <option value="sea-oc">Morza · Australia i Oceania</option>
+            <option value="sea-an">Morza · Antarktyda</option>
+          </optgroup>
+        </select>
+        <svg class="icon region-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+      </div>
+      <button class="button button-outline" id="map-list-toggle" type="button" aria-controls="map-list-panel" aria-expanded="false"><svg class="icon"><use href="#i-list"/></svg><span>Pokaż listę</span></button>
+      <div class="search-wrap" id="learn-controls">
+        <label for="country-search" class="sr-only">Szukaj na wybranej mapie</label>
+        <div class="search-field">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input id="country-search" type="search" placeholder="Szukaj na mapie…" autocomplete="off" role="combobox" aria-controls="country-options" aria-expanded="false" aria-autocomplete="list">
+        </div>
+        <ul id="country-options" role="listbox" aria-label="Wyniki wyszukiwania" hidden></ul>
+      </div>
+      <section class="quiz-toolbar" id="test-controls" aria-label="Sterowanie testem" hidden>
+        <form id="guess-form">
+          <label for="guess-input" class="sr-only" id="guess-label">Nazwa kraju</label>
+          <input id="guess-input" type="text" placeholder="Wpisz nazwę kraju…" autocomplete="off" spellcheck="false" maxlength="160" required>
+          <button class="button button-primary" type="submit">Sprawdź</button>
+        </form>
+        <div class="score">
+          <div class="score-line"><span>Wynik</span><strong id="score-count">0 <small>/ 200</small></strong></div>
+          <progress id="quiz-progress" value="0" max="200" aria-label="Poprawne odpowiedzi"></progress>
+        </div>
+        <div class="quiz-actions">
+          <span class="timer" title="Czas podejścia"><svg class="icon"><use href="#i-clock"/></svg><span role="timer" id="quiz-time" aria-label="Czas podejścia">00:00</span></span>
+          <button class="button button-outline" id="pause-test" type="button" disabled><svg class="icon"><use href="#i-pause"/></svg> <span>Pauza</span></button>
+          <button class="button button-outline" id="reset-test" type="button" disabled><svg class="icon"><use href="#i-refresh"/></svg> Reset</button>
+          <button class="button button-outline" id="finish-test" type="button" disabled>Zakończ</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="map-panel" aria-label="Mapa atlasu">
+      <div class="map-body">
+      <div class="map-stage" id="map-stage">
+        <svg id="world-map" viewBox="0 0 960 510" tabindex="0" role="group" aria-label="Interaktywna mapa świata" aria-describedby="map-hint">
+          <g id="map-context" aria-hidden="true"></g>
+          <g id="map-countries"></g>
+          <g id="map-coastline" aria-hidden="true"></g>
+          <g id="map-markers"></g>
+        </svg>
+        <div class="map-notice" id="map-notice" hidden>
+          <p class="feedback" id="quiz-feedback" role="status"></p>
+        </div>
+        <div class="map-nav" aria-label="Powiększenie mapy">
+          <button type="button" id="zoom-in" aria-label="Powiększ" title="Powiększ"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <button type="button" id="zoom-out" aria-label="Pomniejsz" title="Pomniejsz"><svg class="icon"><use href="#i-minus"/></svg></button>
+          <button type="button" id="zoom-reset" aria-label="Wyśrodkuj obszar mapy" title="Wyśrodkuj obszar mapy"><svg class="icon"><use href="#i-fit"/></svg></button>
+        </div>
+        <div class="map-tooltip" id="map-tooltip" hidden></div>
+
+        <aside class="country-popup" id="learn-panel" aria-label="Informacje o wybranym miejscu" hidden>
+          <button class="icon-button country-close" id="close-country" type="button" aria-label="Zamknij informacje o wybranym miejscu"><svg class="icon"><use href="#i-x"/></svg></button>
+        <div id="country-card" aria-live="polite">
+          <div class="country-header">
+            <div class="country-flag" id="country-flag"></div>
+            <div class="country-names">
+              <span class="continent" id="country-continent"></span>
+              <h2 id="country-name">Polska</h2>
+              <p id="country-official"></p>
+            </div>
+          </div>
+          <p class="country-status" id="country-status" hidden></p>
+          <dl class="facts" id="country-facts">
+            <div class="fact"><span class="fact-icon"><svg class="icon"><use href="#i-pin"/></svg></span><div><dt id="capital-label">Stolica</dt><dd id="country-capital"></dd></div></div>
+            <div class="fact"><span class="fact-icon"><svg class="icon"><use href="#i-people"/></svg></span><div><dt>Populacja <span id="population-year"></span></dt><dd id="country-population"></dd></div></div>
+            <div class="fact"><span class="fact-icon"><svg class="icon"><use href="#i-area"/></svg></span><div><dt>Powierzchnia</dt><dd id="country-area"></dd></div></div>
+            <div class="fact"><span class="fact-icon"><svg class="icon"><use href="#i-coins"/></svg></span><div><dt>Waluta</dt><dd id="country-currency"></dd></div></div>
+          </dl>
+          <dl class="facts" id="topic-facts" hidden></dl>
+        </div>
+        </aside>
+      </div>
+        <aside class="map-list-panel" id="map-list-panel" aria-labelledby="map-list-title" hidden>
+          <div class="map-list-content">
+            <header class="map-list-heading">
+              <div>
+                <h2 id="map-list-title">Kraje</h2>
+                <p id="map-list-count"></p>
+              </div>
+              <button class="icon-button" id="map-list-close" type="button" aria-label="Zamknij listę"><svg class="icon"><use href="#i-x"/></svg></button>
+            </header>
+            <p class="map-list-help" id="map-list-help" hidden>Kliknij puste pole, aby wskazać obiekt na mapie.</p>
+            <ul class="map-item-list" id="map-item-list"></ul>
+          </div>
+        </aside>
+      </div>
+      <footer class="map-footer">
+        <span id="map-hint"><svg class="icon"><use href="#i-hand"/></svg><span>Użyj kółka, aby przybliżyć. Przeciągnij, aby przesunąć mapę.</span></span>
+        <div class="map-footer-actions">
+          <span class="map-legend" id="map-legend"><i></i><span>Wybrany kraj</span></span>
+          <span class="map-legend context-legend" id="context-legend" hidden><i></i><span>Poza zakresem</span></span>
+          <button type="button" class="text-button" id="sources-button"><svg class="icon"><use href="#i-info"/></svg> Dane i zakres mapy</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="results-dialog" aria-labelledby="results-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="results-title"><svg class="icon"><use href="#i-trophy"/></svg> Moje wyniki</h2>
+        <form method="dialog"><button class="icon-button" aria-label="Zamknij"><svg class="icon"><use href="#i-x"/></svg></button></form>
+      </div>
+      <p>Najlepsze ukończone podejścia zapisane w tej przeglądarce.</p>
+      <div id="results-content"></div>
+    </div>
+  </dialog>
+  <dialog id="sources-dialog" aria-labelledby="sources-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="sources-title"><svg class="icon"><use href="#i-info"/></svg> Dane i zakres mapy</h2>
+        <form method="dialog"><button class="icon-button" aria-label="Zamknij"><svg class="icon"><use href="#i-x"/></svg></button></form>
+      </div>
+      <p>Mapa państw i test światowy obejmują 197 pozycji z części I wykazu KSNG oraz trzy pozycje z załącznika — Tajwan, Saharę Zachodnią i Palestynę. Państwa transkontynentalne pokazano w całości na mapach obu kontynentów.</p>
+      <p class="source-context">Mapa stolic pokazuje stolice i siedziby władz państw z części I wykazu. Na mapach państw i stolic szare obszary są poza zakresem wybranej mapy i testu. Mapa kontynentów pokazuje uproszczone granice geograficzne. Na mapach morskich granice akwenów są orientacyjne. Quiz obejmuje morza ujęte w atlasie.</p>
+      <ul class="source-list">
+        <li>Polskie nazwy i wykaz państw — <a href="https://www.gov.pl/web/ksng" target="_blank" rel="noopener">Komisja Standaryzacji Nazw Geograficznych, wydanie z 2025 r. z aktualizacjami</a></li>
+        <li>Granice w skali 1:50 mln, odwzorowanie Natural Earth — <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries/" target="_blank" rel="noopener">Natural Earth</a></li>
+        <li>Populacja — <a href="https://data.worldbank.org/indicator/SP.POP.TOTL" target="_blank" rel="noopener">Bank Światowy</a>, z danymi Natural Earth dla obszarów bez wartości w tym źródle</li>
+        <li>Dane krajów — <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">World Countries</a> (<a href="assets/world-countries-ODbL.txt">ODbL</a>). Dane dostosowano do polskiej wersji atlasu.</li>
+        <li>Położenie stolic oraz zasięg oceanów i mórz — <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a></li>
+        <li>Granice województw — <a href="https://www.geoboundaries.org/" target="_blank" rel="noopener">geoBoundaries</a>, OpenStreetMap i Wambacher (<a href="assets/world-countries-ODbL.txt">ODbL</a>)</li>
+        <li>Granice, nazwy i kody TERYT powiatów oraz gmin — <a href="https://opendata.geoportal.gov.pl/prg/granice/00_jednostki_administracyjne.zip" target="_blank" rel="noopener">Państwowy Rejestr Granic GUGiK</a>, stan na grudzień 2026 r.</li>
+        <li>Flagi — <a href="https://github.com/lipis/flag-icons" target="_blank" rel="noopener">Flag Icons (MIT)</a></li>
+      </ul>
+    </div>
+  </dialog>
+  <noscript><p class="shell">Włącz JavaScript w przeglądarce, aby korzystać z mapy i testu.</p></noscript>
+</body>
+</html>
