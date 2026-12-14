@@ -2,7 +2,7 @@
 
 **Interaktywny atlas i quizy geograficzne.** Klikaj miejsca na mapie, poznawaj ich położenie, a potem sprawdź, ile nazw potrafisz wpisać z pamięci.
 
-[Zacznij poznawać świat](https://m-nadra.github.io/geomistrz/)
+![Aplikacja](docs/main.jpg)
 
 ## Co znajdziesz na mapie
 
