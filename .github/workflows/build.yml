@@ -20,7 +20,7 @@ jobs:
       - name: Sprawdź i zbuduj stronę
         run: node scripts/build.mjs
       - name: Zapisz gotową stronę
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: geomistrz
           path: build/
